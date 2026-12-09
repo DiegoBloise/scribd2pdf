@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Saidas do script
+*.pdf
+build/
+out/
+runs/
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store
