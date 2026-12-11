@@ -717,6 +717,16 @@ def run(args) -> int:
             html_path = build_dir / "document.html"
             html_path.write_text(doc, encoding="utf-8")
 
+            # Remove o embaralhamento de glifos (texto selecionavel correto)
+            if not args.no_deobfuscate:
+                try:
+                    from deobfuscate import deobfuscate_build
+                    res = deobfuscate_build(build_dir, family_files, log)
+                    if not res.get("ok"):
+                        log(f"[!] Deembaralhamento ignorado: {res.get('reason')}")
+                except Exception as exc:  # nao impede a geracao do PDF
+                    log(f"[!] Deembaralhamento falhou ({exc}); texto pode sair embaralhado.")
+
             # Exporta
             log("[+] Exportando PDF...")
             print_page = context.new_page()
@@ -785,6 +795,8 @@ def main() -> None:
     ap.add_argument("--keep", action="store_true", help="manter arquivos intermediarios")
     ap.add_argument("--timeout", type=float, default=300.0,
                     help="timeout total em segundos (padrao: 300)")
+    ap.add_argument("--no-deobfuscate", action="store_true",
+                    help="nao corrigir o embaralhamento de glifos (texto fica ilegivel)")
     args = ap.parse_args()
     try:
         raise SystemExit(run(args))

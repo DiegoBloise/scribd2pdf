@@ -1,1 +1,6 @@
 playwright>=1.40
+fonttools>=4.47
+numpy>=1.24
+pillow>=10.0
+lap>=0.5
+brotli>=1.1
